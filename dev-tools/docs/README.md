@@ -26,6 +26,7 @@ keywords: [正史仕様, 意思決定ログ, issue-mr-workflow, シェルスク�
 - [issue-mr-workflow.md](spec/issue-mr-workflow.md) ── issue駆動MRワークフロー支援
 - [shell-scripts.md](spec/shell-scripts.md) ── 開発補助スクリプトのシェル言語方針（bash）
 - [extract-frontmatter.md](spec/extract-frontmatter.md) ── frontmatter抽出スクリプト（index.jsonl生成）
+- [archive-repo-zips.md](spec/archive-repo-zips.md) ── 複数リポジトリのzipを取得してpushするスクリプト
 
 ## ddr（意思決定ログ）
 

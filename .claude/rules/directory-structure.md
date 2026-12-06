@@ -56,6 +56,7 @@ vscode-gws-extension/
 │   ├── src/
 │   │   ├── vcs/               # GitHub/GitLab抽象化層（Provider.sh, Github.sh, Gitlab.sh）
 │   │   ├── archive-reentrant-plan.sh
+│   │   ├── archive-repo-zips.sh
 │   │   └── extract-frontmatter.sh
 │   └── docs/
 │       ├── README.md         # dev-tools配下の目次
