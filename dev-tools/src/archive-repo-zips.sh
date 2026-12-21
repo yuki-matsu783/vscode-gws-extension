@@ -33,9 +33,14 @@ scan_dir() {
     cd "$1"
     find . -type f \( -name '.env' -o -name '.env.*' -o -name '*.pem' -o -name '*.key' \
       -o -name '*.p12' -o -name '*.pfx' -o -name 'id_rsa' -o -name 'id_ed25519' \
-      -o -name '.npmrc' -o -name '.netrc' -o -name 'credentials*.json' \
+      -o -name 'credentials*.json' \
       -o -name 'client_secret*.json' \) ! -name '.env.example' ! -name '.env.sample' \
       | sed 's/^/filename: /'
+    # .npmrc・.netrc は設定だけのものが多いので、ファイル名では検出せず、認証情報の行があるときだけ検出する
+    # （${VAR} で環境変数を参照するだけの行は除く）
+    { LC_ALL=C grep -rlaE --include='.npmrc' --include='.netrc' \
+        -e '(_authToken|_auth|_password)[[:space:]]*=[[:space:]]*[^$[:space:]]' -e '(^|[[:space:]])password[[:space:]]+[^[:space:]]' . \
+        || [ $? -eq 1 ]; } | sed 's/^/content: /'
     { LC_ALL=C grep -rlaE -e '-----BEGIN [A-Z ]*PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{40,}|AKIA[0-9A-Z]{16}|sk-ant-[A-Za-z0-9_-]{20,}|sk-(proj-)?[A-Za-z0-9]{32,}|AIza[0-9A-Za-z_-]{35}|xox[abprs]-[0-9A-Za-z-]{20,}' . || [ $? -eq 1 ]; } \
       | sed 's/^/content: /'
   )
