@@ -52,7 +52,7 @@ NotebookLMと連携する、というシステム全体（詳細は [README.md](
 
 - 右クリックメニューから、選択ファイルのパスを外部APIへ送信するコマンド
 - サイドバーに表示するReact Webview
-- メインエディタ領域に表示するReact Webview
+- エディタ領域に表示するReact Webview
 
 開発フローやAI開発資産（本ファイルや`.claude/`配下）を整備した経緯は
 [docs/ddr/0001-参考プロジェクトからAI開発資産を移植.md](docs/ddr/0001-参考プロジェクトからAI開発資産を移植.md)

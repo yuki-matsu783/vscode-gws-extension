@@ -1,7 +1,7 @@
 ---
 title: 右クリックで外部APIへリクエストを送信する（サンプル）
 type: spec
-description: エディタ/エクスプローラーの右クリックメニューから、選択ファイルのパスをローカルPython API(FastAPI)へPOST送信するサンプルコマンドの仕様
+description: エディタ/エクスプローラの右クリックメニューから、選択ファイルのパスをローカルPython API(FastAPI)へPOST送信するサンプルコマンドの仕様
 resource: https://github.com/yuki-matsu783/vscode-gws-extension/issues/4
 tags: [vscode-extension, context-menu, http-client, sample]
 keywords: [sendFileToApi, editor/context, explorer/context, apiBaseUrl, fetch, POST, analyze, タイムアウト]
@@ -23,18 +23,18 @@ Playwright ↔ Chrome ↔ NotebookLM）のうち、「拡張側からローカ�
 
 - コマンドID: `vscode-gws-extension.sendFileToApi`
 - タイトル: 「GWS: 選択ファイルを外部APIに送信（サンプル）」
-- 表示箇所: エディタの右クリックメニュー（`editor/context`）およびエクスプローラーの右クリック
+- 表示箇所: エディタの右クリックメニュー（`editor/context`）およびエクスプローラの右クリック
   メニュー（`explorer/context`）の両方。いずれも `resourceScheme == file` の場合のみ表示する。
 - 実装: [src/extension.ts](../../src/extension.ts) の `sendFileToApi` 関数。`activate()` 内で
   `vscode.commands.registerCommand` により登録する。
 
 ### 対象ファイルの決定
 
-- エクスプローラーからの呼び出しでは、選択ファイルのURI（`uri`引数）を使う。
+- エクスプローラからの呼び出しでは、選択ファイルのURI（`uri`引数）を使う。
 - エディタからの呼び出しでは、対象ドキュメントのURI（`uri`引数）を使う。`uri`が渡らない場合
   （コマンドパレット経由等）は `vscode.window.activeTextEditor` のドキュメントURIにフォールバックし、
   それも無ければ警告メッセージを表示して終了する。
-- エクスプローラーで複数ファイルを選択した場合（`uris`引数が2件以上）、**サンプル実装の制約として
+- エクスプローラで複数ファイルを選択した場合（`uris`引数が2件以上）、**サンプル実装の制約として
   先頭の1件のみ送信**し、情報メッセージでその旨を通知する。
 - 対象ファイルがワークスペースに含まれない場合（`vscode.workspace.getWorkspaceFolder()` が
   `undefined` を返す場合）は、警告メッセージを表示し、**送信しない**。`asRelativePath()` は

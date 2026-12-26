@@ -65,7 +65,7 @@
         "vscode-gws-extension.apiBaseUrl": {
           "type": "string",
           "default": "http://localhost:8000",
-          "description": "ローカルPython API（FastAPI）のベースURL（httpまたはhttps）です。右クリックメニューからのリクエスト送信サンプルで使います。"
+          "description": "ローカルPython API（FastAPI）のベースURL（httpまたはhttps）です。右クリックメニューからリクエストを送るサンプルで使います。"
         }
       }
     }

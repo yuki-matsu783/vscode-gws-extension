@@ -1,7 +1,7 @@
 ---
 title: メインエディタにReact Webviewを表示する（サンプル）
 type: spec
-description: コマンドパレットからメインエディタ領域にReact Webviewパネルを開き、ボタン押下で既存の外部API送信コマンドを呼び出すサンプルの仕様
+description: コマンドパレットからエディタ領域にReact Webviewパネルを開き、ボタン押下で既存の外部API送信コマンドを呼び出すサンプルの仕様
 resource: https://github.com/yuki-matsu783/vscode-gws-extension/issues/7
 tags: [vscode-extension, react, webview, webview-panel, sample]
 keywords: [WebviewPanel, createWebviewPanel, EditorPanelProvider, ViewColumn, sendFileToApi, postMessage, acquireVsCodeApi, esbuild, CSP, nonce, シングルトン]
@@ -13,7 +13,7 @@ keywords: [WebviewPanel, createWebviewPanel, EditorPanelProvider, ViewColumn, se
 
 issue #7対応。issue #6（サイドバーReact Webviewサンプル）の「Webview UIから拡張ホストの既存機能を
 呼び出す」導線を、`vscode.WebviewViewProvider`（サイドバー常駐）ではなく
-`vscode.window.createWebviewPanel`（コマンドから開くメインエディタ領域のタブ）方式で示すサンプル。
+`vscode.window.createWebviewPanel`（コマンドから開くエディタ領域のタブ）方式で示すサンプル。
 
 issue #7の本文も、issue #6と同様に目的・現状・期待する動作・受け入れ条件が未記入の状態で着手した。
 着手前にユーザへ確認し、issue #6を踏襲した最小サンプルとして実装する方針で合意を得ている。
