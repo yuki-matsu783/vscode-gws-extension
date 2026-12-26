@@ -18,5 +18,12 @@
     },
     "include": [
         "."
+    ],
+    // 拡張ホスト側（Node.js環境）のファイル。src/extension.tsからのimportを通じて、
+    // ルートのtsconfig.jsonで型チェックとコード生成を行う。
+    "exclude": [
+        "SidebarViewProvider.ts",
+        "EditorPanelProvider.ts",
+        "getWebviewHtml.ts"
     ]
 }

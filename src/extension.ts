@@ -1,14 +1,11 @@
 // The module 'vscode' contains the VS Code extensibility API
 // Import the module and reference it with the alias vscode in your code below
 import * as vscode from 'vscode';
+import { buildAnalyzeEndpoint, formatResponsePreview } from './apiRequest';
 import { SidebarViewProvider } from './webview/SidebarViewProvider';
 import { EditorPanelProvider } from './webview/EditorPanelProvider';
 
-// 右クリックメニューからのリクエスト送信先（POST {apiBaseUrl}/analyze）。エンドポイントの正式な契約は
-// Python API側（別リポジトリ、スコープ外）が決まり次第見直す。詳細: plans/zazzy-foraging-meerkat.md
-const API_REQUEST_PATH = '/analyze';
 const API_REQUEST_TIMEOUT_MS = 5000;
-const RESPONSE_PREVIEW_LENGTH = 200;
 
 // This method is called when your extension is activated
 // Your extension is activated the very first time the command is executed
@@ -52,7 +49,7 @@ export function activate(context: vscode.ExtensionContext) {
 
 // エディタ/エクスプローラーの右クリックメニューから呼ばれるサンプルコマンド。選択ファイルのパスを
 // ローカルPython API（README想定のFastAPI）へPOST送信する。詳細・未決定事項:
-// plans/zazzy-foraging-meerkat.md
+// docs/spec/右クリックで外部APIへリクエストを送信する.md
 async function sendFileToApi(uri?: vscode.Uri, uris?: vscode.Uri[]): Promise<void> {
 	if (uris && uris.length > 1) {
 		vscode.window.showInformationMessage(
@@ -66,11 +63,25 @@ async function sendFileToApi(uri?: vscode.Uri, uris?: vscode.Uri[]): Promise<voi
 		return;
 	}
 
+	// ワークスペース外のファイルではasRelativePathが絶対パスを返すため、送信前に中止する。
+	if (!vscode.workspace.getWorkspaceFolder(targetUri)) {
+		vscode.window.showWarningMessage(
+			'ワークスペース外のファイルは送信できません。ファイルを含むフォルダをワークスペースで開いてください。'
+		);
+		return;
+	}
+
 	const relativePath = vscode.workspace.asRelativePath(targetUri);
 	const apiBaseUrl = vscode.workspace
 		.getConfiguration('vscode-gws-extension')
 		.get<string>('apiBaseUrl', 'http://localhost:8000');
-	const endpoint = `${apiBaseUrl}${API_REQUEST_PATH}`;
+	const endpoint = buildAnalyzeEndpoint(apiBaseUrl);
+	if (!endpoint) {
+		vscode.window.showErrorMessage(
+			'外部APIのURLが正しくありません。設定「vscode-gws-extension.apiBaseUrl」にhttpまたはhttpsのURLを指定してください。'
+		);
+		return;
+	}
 
 	const controller = new AbortController();
 	const timeout = setTimeout(() => controller.abort(), API_REQUEST_TIMEOUT_MS);
@@ -90,15 +101,7 @@ async function sendFileToApi(uri?: vscode.Uri, uris?: vscode.Uri[]): Promise<voi
 			return;
 		}
 
-		let bodyPreview: string;
-		try {
-			bodyPreview = JSON.stringify(await res.json());
-		} catch {
-			bodyPreview = await res.text();
-		}
-		if (bodyPreview.length > RESPONSE_PREVIEW_LENGTH) {
-			bodyPreview = `${bodyPreview.slice(0, RESPONSE_PREVIEW_LENGTH)}...`;
-		}
+		const bodyPreview = formatResponsePreview(await res.text());
 		vscode.window.showInformationMessage(`外部APIへ送信しました: ${relativePath} → ${bodyPreview}`);
 	} catch (err) {
 		const reason = err instanceof Error && err.name === 'AbortError'

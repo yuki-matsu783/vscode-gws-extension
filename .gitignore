@@ -8,3 +8,6 @@ dist
 node_modules
 .vscode-test/
 *.vsix
+
+# 参照用のアーカイブはリポジトリに含めない
+*.zip

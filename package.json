@@ -1,7 +1,7 @@
 {
   "name": "vscode-gws-extension",
   "displayName": "vscode-gws-extension",
-  "description": "",
+  "description": "選択ファイルのパスをローカルPython APIへ送信するVS Code拡張（React Webviewのサンプルを含む）",
   "version": "0.0.1",
   "engines": {
     "vscode": "^1.125.0"
@@ -65,7 +65,7 @@
         "vscode-gws-extension.apiBaseUrl": {
           "type": "string",
           "default": "http://localhost:8000",
-          "description": "ローカルPython API(FastAPI)のベースURL。右クリックメニューからのリクエスト送信サンプルで使用します。"
+          "description": "ローカルPython API(FastAPI)のベースURL（httpまたはhttps）。右クリックメニューからのリクエスト送信サンプルで使用します。"
         }
       }
     }
