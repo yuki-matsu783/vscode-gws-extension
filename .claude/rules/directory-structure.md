@@ -50,7 +50,7 @@ vscode-gws-extension/
 ├── CHANGELOG.md
 ├── docs/
 │   ├── README.md             # docs配下の目次
-│   ├── spec/                 # 拡張本体の機能仕様（正史。実装完了のたびに最新仕様へ上書きする）
+│   ├── spec/                 # 拡張本体の機能仕様（最新の公式仕様。実装完了のたびに最新仕様へ上書きする）
 │   └── ddr/                  # 意思決定ログ（DDR。追記のみ）
 ├── dev-tools/
 │   ├── src/

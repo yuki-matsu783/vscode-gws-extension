@@ -2,7 +2,7 @@
 
 VS Code拡張 + Python API + PlaywrightでNotebookLM連携する構成まとめ
 
-これまで話した内容を整理すると、今回作ろうとしているものは、VS Codeをフロントエンドにして、ローカルのPython APIをバックエンドにし、ユーザーのChromeをPlaywrightで操作する構成がかなり相性がよさそうです。
+VS Codeをフロントエンド、ローカルのPython APIをバックエンドとし、ユーザーのChromeをPlaywrightで操作してNotebookLMと連携する構成を採用します。
 
 1. 全体構成
 
@@ -392,7 +392,7 @@ VS Code
  ↓
 TypeScript言語機能
  ↓
-あなたのExtension
+本拡張機能
 
 という関係です。
 
@@ -430,7 +430,7 @@ main.ts
 
 を取得できます。
 
-おすすめは、
+推奨構成は、
 
 現在のファイル
                      │
@@ -554,7 +554,7 @@ Playwrightが同じChromeに接続
 
 という方式が適切です。
 
-専用Chrome Profileがおすすめ
+専用Chrome Profileの利用を推奨
 
 普段使っているChromeではなく、
 
@@ -617,7 +617,7 @@ Playwright
 
 という構成は、通常のWebページ + Chromeタブのようには扱えません。
 
-VS Code Webviewは通常のChromeタブではないため、WebviewそのものをCDP経由でPlaywrightから操作する設計はおすすめしません。
+VS Code Webviewは通常のChromeタブではないため、WebviewそのものをCDP経由でPlaywrightから操作する設計は推奨しません。
 
 NotebookLMのブラウザ表示と自動操作を同じChromiumで行いたいなら、Electronなどの方が自然です。
 
@@ -713,9 +713,9 @@ NotebookLMの回答をパネルに表示
 
 ---
 
-19. 現時点でのおすすめ構成
+19. 推奨構成
 
-最終的にはこれが一番バランスが良いと思います。
+全体の構成として、以下の形が最もバランスが良い設計です。
 
 ┌────────────────────────────────────────────┐
 │                    VS Code                 │
@@ -764,4 +764,4 @@ LSP/AST	関連ファイル検出
 WebSocket	Python → Extensionのイベント通知
 
 
-この構成なら、Electronを使わず、Chromiumも配布せず、VS Codeの操作性を維持しながらNotebookLMと連携するという、当初の要件をかなりきれいに満たせます。
+この構成により、Electronを使わず、Chromiumも同梱せずに、VS Codeの操作性を維持しながらNotebookLMと連携する要件を満たせます。

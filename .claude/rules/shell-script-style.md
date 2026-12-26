@@ -95,11 +95,11 @@
 （WSL起動用スタブ）が`Git\bin`より先に解決され、エラーも出さずgit bashではなくWSLが起動する
 可能性がある（Git for Windowsのインストーラは既定で`bash.exe`のある`Git\bin`を`PATH`に追加しない
 ことが原因）。**システム環境変数（`Machine`スコープ）の`Path`に`Git\bin`（例:
-`C:\Program Files\Git\bin`）を`C:\Windows\System32`より前に来る位置で追加する**ことで解決する
+`C:\Program Files\Git\bin`）を`C:\Windows\System32`より前に追加する**ことで解決する
 （ユーザー環境変数に追加するだけでは効果が無い。Windowsの有効PATHはシステム環境変数側が先に
 連結されるため）。具体的な手順は
 [dev-tools/docs/spec/shell-scripts.md](../../dev-tools/docs/spec/shell-scripts.md)
-「Claude Code hookの起動コマンド」参照）。`${CLAUDE_PROJECT_DIR}`（Windows形式パス）はこの
+「Claude Code hookの起動コマンド」を参照。`${CLAUDE_PROJECT_DIR}`（Windows形式パス）はこの
 `bash.exe`へargvで渡しても正しく解決される。
 
 ## テスト

@@ -3,7 +3,7 @@ title: 開発者向けドキュメント
 type: guide
 description: vscode-gws-extensionの開発に参加する人向けの動作環境・関連ドキュメントへの入り口をまとめたガイド
 tags: [developers, guide]
-keywords: [vscode拡張, typescript, ディレクトリ構成, 正史仕様, issue-mr-flow, ビルド, リリース手順]
+keywords: [vscode拡張, typescript, ディレクトリ構成, 最新仕様, issue-mr-flow, ビルド, リリース手順]
 ---
 
 # 開発者向けドキュメント
@@ -33,7 +33,7 @@ keywords: [vscode拡張, typescript, ディレクトリ構成, 正史仕様, iss
 詳細は [.claude/rules/directory-structure.md](.claude/rules/directory-structure.md) を参照
 （拡張本体は`src/extension.ts`単一ファイルの雛形段階。Webview追加時のレイアウト詳細はTODOのまま）。
 
-主な機能とその正史仕様（`docs/spec/`）は [docs/README.md](docs/README.md) を参照
+主な機能とその最新仕様（`docs/spec/`）は [docs/README.md](docs/README.md) を参照
 （現時点では未実装のため登録なし）。
 
 ## 実装フロー

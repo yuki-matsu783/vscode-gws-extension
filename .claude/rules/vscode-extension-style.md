@@ -30,8 +30,8 @@ issue #7（メインエディタ領域React Webviewサンプル）の実装で�
 ## 命名規則
 
 - クラス・Reactコンポーネント: `PascalCase`（例: `SidebarViewProvider`, `App`）
-- 関数・変数・ファイル名（コンポーネント以外）: `camelCase`（例: `sendFileToApi.ts`のような
-  関数名。ファイル名自体はコンポーネントなら`App.tsx`のようにPascalCase、それ以外は`camelCase`）
+- 関数・変数・ファイル名（コンポーネント以外）: `camelCase`（例: 関数名は`sendFileToApi`。
+  ファイル名自体はコンポーネントなら`App.tsx`のようにPascalCase、それ以外は`sendFileToApi.ts`のように`camelCase`）
 - 定数: `UPPER_SNAKE_CASE`（例: `API_REQUEST_PATH`, `API_REQUEST_TIMEOUT_MS`）
 - コマンドID・設定キー・view/viewContainer ID: `<拡張のpackage.json name>.<機能名>`のドット区切り
   （例: `vscode-gws-extension.sendFileToApi`, `vscode-gws-extension.apiBaseUrl`）。

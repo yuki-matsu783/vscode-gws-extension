@@ -20,14 +20,14 @@ keywords: [issue-mr-flow, 計画, vscode拡張, typescript, claude-code, gemini-
 `vscode-gws-extension` は、VS Code拡張（React Webview + TypeScript）をフロントエンドに、
 ローカルのPython API（FastAPI）をバックエンドに、ユーザーのChromeをPlaywrightで操作して
 NotebookLMと連携する、というシステム全体（詳細は [README.md](README.md) 参照）のうち、
-**VS Code拡張部分のみ**を管理するリポジトリです。Python API・Playwright自動化・Chrome連携の
-部分は別リポジトリの管轄であり、本リポジトリのスコープ外です。
+**VS Code拡張部分のみ**を管理するリポジトリである。Python API・Playwright自動化・Chrome連携の
+部分は別リポジトリの管轄であり、本リポジトリのスコープ外とする。
 
 着手時点ではソースコードは存在せず、開発フロー・ディレクトリ構成・AI開発資産（本ファイルや
-`.claude/`配下）を先行して整備している段階です（経緯:
+`.claude/`配下）を先行して整備している段階である（経緯:
 [docs/ddr/0001-参考プロジェクトからAI開発資産を移植.md](docs/ddr/0001-参考プロジェクトからAI開発資産を移植.md)）。
 
 ## 開発・実行
 
-拡張本体のソースコード・ビルド／実行方法は未確定です。詳細は [DEVELOPERS.md](DEVELOPERS.md) を
-参照してください（該当節は現時点でTODOのままです）。
+拡張本体のソースコード・ビルド／実行方法は未確定である。詳細は [DEVELOPERS.md](DEVELOPERS.md) を
+参照する（該当節は現時点でTODOのまま）。
