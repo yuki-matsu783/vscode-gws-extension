@@ -20,6 +20,7 @@ vscode-gws-extension/
 │   ├── extension.ts            # 拡張のエントリポイント（activate/deactivate）。コマンド登録・
 │   │                            # WebviewViewProvider/コマンドからのWebviewPanel起動の登録を行う
 │   │                            # （実処理は極力持たない）
+│   ├── apiRequest.ts            # 外部API送信のうちvscode APIに依存しない処理（URL作成・応答の整形）
 │   ├── webview/                 # React Webview（サイドバーview・メインエディタパネル）のソース一式
 │   │   ├── SidebarViewProvider.ts # ホスト側: vscode.WebviewViewProvider実装（サイドバー常駐）、
 │   │   │                          # getWebviewHtmlの呼び出し、postMessage受信→コマンド実行の橋渡し
@@ -33,7 +34,8 @@ vscode-gws-extension/
 │   │   ├── EditorApp.tsx          # Reactコンポーネント本体（メインエディタパネル用）
 │   │   ├── vscodeApi.ts           # acquireVsCodeApi()の単一取得ラッパー（両entry pointで共有）
 │   │   └── tsconfig.json          # webview専用の型チェックtsconfig（jsx/DOM libを持つ。noEmit）
-│   └── test/                   # @vscode/test-cli によるテスト（extension.test.ts）
+│   └── test/                   # @vscode/test-cli によるテスト（*.test.ts）。fixtures/workspace/は
+│                                # テスト中に開くワークスペース
 ├── media/
 │   └── icon.svg                 # Activity Bar用アイコン（contributes.viewsContainersから参照）
 ├── esbuild.js                   # Webview（src/webview/）をout/webview/{main,editorPanel}.jsへ

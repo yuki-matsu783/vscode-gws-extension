@@ -36,11 +36,17 @@ Playwright ↔ Chrome ↔ NotebookLM）のうち、「拡張側からローカ�
   それも無ければ警告メッセージを表示して終了する。
 - エクスプローラーで複数ファイルを選択した場合（`uris`引数が2件以上）、**サンプル実装の制約として
   先頭の1件のみ送信**し、情報メッセージでその旨を通知する。
+- 対象ファイルがワークスペースに含まれない場合（`vscode.workspace.getWorkspaceFolder()` が
+  `undefined` を返す場合）は、警告メッセージを表示し、**送信しない**。`asRelativePath()` は
+  ワークスペース外のファイルに対して絶対パスを返すため、ユーザ名などを含むパスの送信を防ぐ。
 
 ### リクエスト内容
 
 - 対象ファイルは `vscode.workspace.asRelativePath()` でワークスペース相対パスに変換する。
-- 送信先: `${apiBaseUrl}/analyze`（`apiBaseUrl`は下記「設定項目」参照）
+- 送信先: `${apiBaseUrl}/analyze`（`apiBaseUrl`は下記「設定項目」参照）。末尾のスラッシュは、有無や
+  個数によらず正規化する。クエリとフラグメントは取り除く。
+- `apiBaseUrl` をURLとして解釈できない場合と、スキームがhttp/https以外の場合は、エラーメッセージを
+  表示し、送信しない。
 - メソッド: `POST`、ヘッダ `Content-Type: application/json`
 - ボディ: `{ "path": "<相対パス>" }`
 - HTTPクライアント: 追加ライブラリは導入せず、Node.js/TypeScript標準のグローバル `fetch` を使用する
@@ -50,9 +56,9 @@ Playwright ↔ Chrome ↔ NotebookLM）のうち、「拡張側からローカ�
 
 ### レスポンス・エラー処理
 
-- 成功時（`res.ok`）: レスポンスボディを `res.json()` で取得し、失敗時は `res.text()` に
-  フォールバックする。先頭200文字程度に切り詰めて `vscode.window.showInformationMessage` で
-  表示する。
+- 成功時（`res.ok`）: レスポンスボディを `res.text()` で読み取る。JSONとして解析できる場合は
+  空白を除いて整形し、解析できない場合は本文をそのまま使う。200文字を超える部分は切り詰めて
+  `vscode.window.showInformationMessage` で表示する。
 - 非2xxレスポンス時: `vscode.window.showErrorMessage` でHTTPステータスと、Python APIが
   起動しているか確認するよう促す文言を表示する。
 - タイムアウト・接続エラー時: 同様に `vscode.window.showErrorMessage` でエラー内容（タイムアウト or
@@ -65,14 +71,17 @@ Playwright ↔ Chrome ↔ NotebookLM）のうち、「拡張側からローカ�
   （`vscode-gws-extension.apiBaseUrl`）を追加。
 - [src/extension.ts](../../src/extension.ts): `sendFileToApi` コマンドの実装を追加。既存の
   `helloWorld` コマンドはそのまま維持。
-- [src/test/extension.test.ts](../../src/test/extension.test.ts): 両コマンドが
-  `vscode.commands.getCommands(true)` に含まれることを確認する単体テストを追加。
+- [src/apiRequest.ts](../../src/apiRequest.ts): 送信先URLの作成と応答の整形を行う。vscode APIには
+  依存しない。
+- [src/test/apiRequest.test.ts](../../src/test/apiRequest.test.ts): `src/apiRequest.ts` の単体テスト。
+- [src/test/extension.test.ts](../../src/test/extension.test.ts): コマンドの登録と、モックサーバを使った
+  送信処理のテスト。
 
 ## 設定項目
 
 | 設定キー | 型 | 既定値 | 説明 |
 |---|---|---|---|
-| `vscode-gws-extension.apiBaseUrl` | string | `http://localhost:8000` | ローカルPython API(FastAPI)のベースURL。将来的にAPI起動時の動的ポート通知（README.md想定）と連携する場合は、この設定値を実行時に上書きする形が候補になる。 |
+| `vscode-gws-extension.apiBaseUrl` | string | `http://localhost:8000` | ローカルPython API(FastAPI)のベースURL。httpまたはhttpsのURLを指定する。将来的にAPI起動時の動的ポート通知（README.md想定）と連携する場合は、この設定値を実行時に上書きする形が候補になる。 |
 
 ## 未決定事項・懸念点
 
@@ -80,10 +89,9 @@ Playwright ↔ Chrome ↔ NotebookLM）のうち、「拡張側からローカ�
   形式は本リポジトリ側で暫定的に定めたものであり、Python API実装リポジトリ側との正式なすり合わせは
   未実施（issue #4時点）。エンドポイント名・レスポンス形式は今後変わる可能性がある。
 - **Python API起動連携は対象外**: README.mdが想定する「拡張activate時にPython APIを自動起動し、
-  動的ポートを通知する」仕組みは本サンプルには含まれない。ユーザーが別途Python APIを起動しておく
+  動的ポートを通知する」仕組みは本サンプルには含まれない。ユーザが別途Python APIを起動しておく
   前提。別issueで対応する。
 - **複数ファイル選択時の一括送信は未対応**: 現状は先頭の1件のみを送信するサンプル実装に留まる。
   NotebookLM連携（README.md 13節）で必要になる複数ファイルの一括送信は今後の拡張課題。
-- **テストはコマンド登録の確認のみ**: 実際のfetch成功/失敗（Python API実体との疎通）はCI環境に
-  Python APIが存在しないため自動テスト対象外とした。F5でのExtension Development Host起動による
-  目視確認で代替する。
+- **Python API実体との疎通は自動テストの対象外**: 送信処理はモックサーバで検証する。CI環境に
+  Python APIが存在しないため、実体との疎通はF5でExtension Development Hostを起動して目視で確認する。

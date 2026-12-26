@@ -9,3 +9,24 @@ vsc-extension-quickstart.md
 **/*.map
 **/*.ts
 **/.vscode-test.*
+
+# 開発用の資産（実行に不要なため配布物に含めない）
+*.zip
+**/index.jsonl
+docs/**
+plans/**
+worklog/**
+tests/**
+out/test/**
+dev-tools/**
+.claude/**
+.gemini/**
+.github/**
+.mrworkflow.json
+esbuild.js
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+DEVELOPERS.md
+HANDOFF.md
+index.md

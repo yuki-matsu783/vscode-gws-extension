@@ -30,6 +30,7 @@ OKF（Open Knowledge Format、https://okf.md/spec/ ）のフィールド定義�
 | `log` | `worklog/*.md` |
 | `guide` | `README.md`, `DEVELOPERS.md`, `docs/README.md`, `dev-tools/docs/README.md`, `tests/README.md`, `index.md` |
 | `handoff` | `HANDOFF.md` |
+| `plan` | `plans/*.md` |
 | `spec` | `docs/spec/*.md`, `dev-tools/docs/spec/*.md` |
 
 `type`の値は自動判定せず、ファイルごとに内容を見て個別に決定する。上表は現時点の割り当て例であり、
