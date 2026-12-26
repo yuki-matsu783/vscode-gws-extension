@@ -26,13 +26,13 @@ keywords: [directory, repository-map, リポジトリマップ, ディレクト�
 - [./.vscode/](./.vscode/) VS Code自体の実行・デバッグ設定（`launch.json`でF5からExtension
   Development Hostを起動）。
 - [./docs/](./docs/) 拡張本体の設計ドキュメント。
-  - [./docs/spec/](./docs/spec/) 機能ごとの正史仕様（最新の仕様を上書き更新）。
+  - [./docs/spec/](./docs/spec/) 機能ごとの仕様書（最新の仕様を上書き更新）。
   - [./docs/ddr/](./docs/ddr/) 意思決定ログ（DDR: Design Decision Record。追記のみ）。
 - [./dev-tools/](./dev-tools/) 開発者向けツール一式。アプリ本体（`docs/`）とは分離して管理する。
   - [./dev-tools/src/](./dev-tools/src/) issue駆動MRワークフロー支援スクリプト等（bash）。
     - [./dev-tools/src/vcs/](./dev-tools/src/vcs/) GitHub/GitLabの差異を吸収するVCS抽象化層（`Provider.sh`）。
   - [./dev-tools/docs/](./dev-tools/docs/) dev-tools機能の設計ドキュメント。
-    - [./dev-tools/docs/spec/](./dev-tools/docs/spec/) dev-tools機能ごとの正史仕様。
+    - [./dev-tools/docs/spec/](./dev-tools/docs/spec/) dev-tools機能ごとの仕様書。
     - [./dev-tools/docs/ddr/](./dev-tools/docs/ddr/) dev-tools関連の意思決定ログ。
 - [./tests/](./tests/) `dev-tools/`配下のbashスクリプトに対する単体テスト。
 - [./.claude/](./.claude/) Claude Code向けのルール・スキル・エージェント・hook定義一式。

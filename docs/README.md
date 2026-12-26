@@ -3,7 +3,7 @@ title: docs配下の目次
 type: guide
 description: docs/spec・docs/ddrの位置づけと各ドキュメントへのリンクをまとめた目次
 tags: [docs, index, guide]
-keywords: [正史仕様, 意思決定ログ, ddr, spec, vscode拡張]
+keywords: [仕様書, 意思決定ログ, ddr, spec, vscode拡張]
 ---
 
 # docs 配下の目次

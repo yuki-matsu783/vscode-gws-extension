@@ -13,7 +13,7 @@ const buildOptions = {
 	entryPoints: [
 		// サイドバー（WebviewViewProvider）用。出力名は既存の main.js を維持する。
 		{ in: 'src/webview/index.tsx', out: 'main' },
-		// メインエディタ領域（WebviewPanel）用。
+		// エディタ領域（WebviewPanel）用。
 		{ in: 'src/webview/editorPanelIndex.tsx', out: 'editorPanel' },
 	],
 	bundle: true,

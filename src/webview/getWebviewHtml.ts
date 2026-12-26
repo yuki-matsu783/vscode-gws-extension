@@ -1,7 +1,7 @@
 import { randomBytes } from 'crypto';
 import * as vscode from 'vscode';
 
-// WebviewView（サイドバー）・WebviewPanel（メインエディタ領域）の両方で共有する、
+// WebviewView（サイドバー）・WebviewPanel（エディタ領域）の両方で共有する、
 // CSP/nonceベースのHTML生成ユーティリティ。CSPを含むセキュリティ関連コードのため、
 // 呼び出し元ごとにコピーせずここへ集約する（詳細: docs/ddr/0005-メインエディタReact-Webviewサンプルの技術構成を決める.md）。
 

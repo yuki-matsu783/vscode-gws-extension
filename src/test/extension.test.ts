@@ -125,4 +125,15 @@ suite('sendFileToApi', () => {
 		assert.strictEqual(messages.error.length, 1);
 		assert.match(messages.error[0], /apiBaseUrl/);
 	});
+
+	test('認証情報を含むapiBaseUrlでは送信せず、認証情報を含まないエラーを表示する', async () => {
+		const baseUrl = config().get<string>('apiBaseUrl', '');
+		await config().update('apiBaseUrl', baseUrl.replace('://', '://testuser:testpass@'), vscode.ConfigurationTarget.Global);
+		await vscode.commands.executeCommand('vscode-gws-extension.sendFileToApi', workspaceFile());
+
+		assert.deepStrictEqual(requests, []);
+		assert.strictEqual(messages.error.length, 1);
+		assert.match(messages.error[0], /URLが正しくありません.*apiBaseUrl/);
+		assert.doesNotMatch(messages.error[0], /testuser|testpass/);
+	});
 });

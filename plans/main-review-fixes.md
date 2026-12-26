@@ -10,6 +10,9 @@ keywords: [sendFileToApi, apiBaseUrl, vscodeignore, nonce, レビュー指摘, �
 
 2026-12-26にユーザが承認した。issueは作成せず、`claude/adoring-cannon-dnmojw`で作業する。
 
+追記: 当初は「PRの作成」を対象外としていたが、実際には
+[PR #10](https://github.com/yuki-matsu783/vscode-gws-extension/pull/10)を作成し、2026-12-26にmainへマージした。
+
 ## 実施内容
 
 1. 応答は`res.text()`で読み、JSONとして解析できる場合だけ整形する。処理は`src/apiRequest.ts`に分ける。
@@ -27,7 +30,6 @@ keywords: [sendFileToApi, apiBaseUrl, vscodeignore, nonce, レビュー指摘, �
 - 他の文書に残る用語の一括置換
 - 既存DDRの変更
 - git履歴の書き換え
-- PRの作成
 
 ## 検証方法
 
