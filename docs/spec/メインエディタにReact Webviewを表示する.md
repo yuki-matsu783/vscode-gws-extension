@@ -36,7 +36,7 @@ issue #7の本文も、issue #6と同様に目的・現状・期待する動作�
     `vscode.window.createWebviewPanel`で新規作成する静的メソッド。`src/extension.ts`の
     `activate()`から`registerCommand`のハンドラとして呼ばれる。
   - `viewType`（コード内定数のみ、`package.json`宣言不要）: `vscode-gws-extension.editorPanel`。
-  - パネルタイトル: 「GWS メインエディタサンプル」。
+  - パネルタイトル: 「GWS エディタ領域サンプル」。
   - `ViewColumn`: `vscode.window.activeTextEditor?.viewColumn ?? vscode.ViewColumn.One`
     （現在アクティブなエディタ列に開く）。
   - `retainContextWhenHidden`は指定しない（非表示→再表示時にステータス表示がリセットされても

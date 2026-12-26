@@ -2,7 +2,7 @@
 
 VS Code拡張、Python API、Playwrightを組み合わせてNotebookLMと連携する構成のまとめ。ただし、このリポジトリにあるのはVS Code拡張のサンプル実装だけであり、NotebookLM連携は未実装である。
 
-VS Codeをフロントエンド、ローカルのPython APIをバックエンドとし、ユーザのChromeをPlaywrightで操作してNotebookLMと連携する構成を採用します。
+VS Codeをフロントエンド、ローカルのPython APIをバックエンドとし、ユーザのChromeをPlaywrightで操作してNotebookLMと連携する構成を想定しています。
 
 ## 1. 全体構成
 
@@ -262,7 +262,7 @@ WebSocket切断
 
 となります。
 
-この構成では、Extensionが起動したPython APIも、VS Codeの終了時に終了させます。
+この構成では、Extensionが起動したPython APIも、VS Codeの終了時に終了させる設計が自然です。
 
 VS Code起動
  ↓
@@ -297,7 +297,7 @@ Windows
 
 となります。
 
-そのため、ExtensionがWSL側で動く場合は、Python APIもWSL側で動かします。
+そのため、ExtensionがWSL側で動く場合は、Python APIもWSL側で動かすのが自然です。
 
 例えば、
 
@@ -406,7 +406,7 @@ TypeScript/JavaScript
 Python/C++/Go等
 → 対応する拡張が必要
 
-と考えてください。
+と考えるとよいです。
 
 
 ---
@@ -515,7 +515,7 @@ PlaywrightでNotebookLMを操作。
 
 ## 14. NotebookLM操作はPlaywright
 
-Chromiumは同梱せず、ユーザのChromeを使います。
+Chromiumは同梱せず、ユーザのChromeを使う案が有力です。
 
 Python
  ↓
@@ -709,7 +709,7 @@ NotebookLMの回答をパネルに表示
 
 ## 19. 推奨構成
 
-全体の構成は、次の形を採用します。
+全体の構成は、次の形が最もバランスが良い設計です。
 
 ┌────────────────────────────────────────────┐
 │                    VS Code                 │

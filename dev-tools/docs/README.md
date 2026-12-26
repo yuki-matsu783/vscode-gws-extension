@@ -3,7 +3,7 @@ title: dev-tools/docs配下の目次
 type: guide
 description: dev-tools配下（開発者向けツール一式）のspec・ddrの位置づけと各ドキュメントへのリンクをまとめた目次
 tags: [dev-tools, docs, index, guide]
-keywords: [正史仕様, 意思決定ログ, issue-mr-workflow, シェルスクリプト方針, frontmatter抽出]
+keywords: [仕様書, 意思決定ログ, issue-mr-workflow, シェルスクリプト方針, frontmatter抽出]
 ---
 
 # dev-tools/docs 配下の目次
@@ -14,7 +14,7 @@ keywords: [正史仕様, 意思決定ログ, issue-mr-workflow, シェルスク�
 （唯一の実装フロー定義）に従い、ドキュメントの置き場所・ライフサイクルは
 [.claude/rules/docs-workflow.md](../../.claude/rules/docs-workflow.md) の「ドキュメント運用」表を参照する。
 
-- `spec/` ── dev-tools機能ごとの正史仕様（最新の仕様を上書き更新）
+- `spec/` ── dev-tools機能ごとの仕様書（最新の仕様を上書き更新）
 - `ddr/` ── dev-tools関連の意思決定ログ（DDR: Design Decision Record。追記のみ）
 
 なお `.gitlab/issue_templates/` は本リポジトリがGitLabリモートを使わないため現状未配置としている

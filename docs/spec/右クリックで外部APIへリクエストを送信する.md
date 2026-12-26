@@ -45,8 +45,8 @@ Playwright ↔ Chrome ↔ NotebookLM）のうち、「拡張側からローカ�
 - 対象ファイルは `vscode.workspace.asRelativePath()` でワークスペース相対パスに変換する。
 - 送信先: `${apiBaseUrl}/analyze`（`apiBaseUrl`は下記「設定項目」参照）。末尾のスラッシュは、有無や
   個数によらず正規化する。クエリとフラグメントは取り除く。
-- `apiBaseUrl` をURLとして解釈できない場合と、スキームがhttp/https以外の場合は、エラーメッセージを
-  表示し、送信しない。
+- `apiBaseUrl` をURLとして解釈できない場合、スキームがhttp/https以外の場合、認証情報（ユーザ名・
+  パスワード）を含む場合は、エラーメッセージを表示し、送信しない。エラーメッセージには設定値を表示しない。
 - メソッド: `POST`、ヘッダ `Content-Type: application/json`
 - ボディ: `{ "path": "<相対パス>" }`
 - HTTPクライアント: 追加ライブラリは導入せず、Node.js/TypeScript標準のグローバル `fetch` を使用する
@@ -81,7 +81,7 @@ Playwright ↔ Chrome ↔ NotebookLM）のうち、「拡張側からローカ�
 
 | 設定キー | 型 | 既定値 | 説明 |
 |---|---|---|---|
-| `vscode-gws-extension.apiBaseUrl` | string | `http://localhost:8000` | ローカルPython API(FastAPI)のベースURL。httpまたはhttpsのURLを指定する。将来的にAPI起動時の動的ポート通知（README.md想定）と連携する場合は、この設定値を実行時に上書きする形が候補になる。 |
+| `vscode-gws-extension.apiBaseUrl` | string | `http://localhost:8000` | ローカルPython API(FastAPI)のベースURL。httpまたはhttpsのURLを指定する。ユーザ名とパスワードは含められない。将来的にAPI起動時の動的ポート通知（README.md想定）と連携する場合は、この設定値を実行時に上書きする形が候補になる。 |
 
 ## 未決定事項・懸念点
 

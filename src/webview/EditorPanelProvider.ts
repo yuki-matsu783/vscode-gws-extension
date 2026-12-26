@@ -1,7 +1,7 @@
 import * as vscode from 'vscode';
 import { getWebviewHtml } from './getWebviewHtml';
 
-// メインエディタ領域（WebviewPanel）に表示するReact Webviewサンプル。
+// エディタ領域（WebviewPanel）に表示するReact Webviewサンプル。
 // SidebarViewProvider.ts と同様、ボタン押下 → postMessage → 既存の
 // vscode-gws-extension.sendFileToApi コマンドを実行する、という最小限のメッセージパッシングのみを扱う
 // （詳細: plans/floofy-splashing-sparrow.md, docs/ddr/0005-メインエディタReact-Webviewサンプルの技術構成を決める.md）。
@@ -33,7 +33,7 @@ export class EditorPanelProvider {
 
 		const panel = vscode.window.createWebviewPanel(
 			EditorPanelProvider.viewType,
-			'GWS メインエディタサンプル',
+			'GWS エディタ領域サンプル',
 			column,
 			{
 				enableScripts: true,

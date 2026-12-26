@@ -16,6 +16,12 @@ suite('apiRequest', () => {
 		}
 	});
 
+	test('認証情報を含むURLを拒否する', () => {
+		for (const base of ['http://user:pass@localhost:8000', 'http://user@localhost:8000', 'http://:pass@localhost:8000', 'https://user:pass@example.com/api/']) {
+			assert.strictEqual(buildAnalyzeEndpoint(base), undefined, base);
+		}
+	});
+
 	test('JSON応答は空白を除いて整形する', () => {
 		assert.strictEqual(formatResponsePreview('{\n  "ok": true\n}'), '{"ok":true}');
 	});

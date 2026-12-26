@@ -78,7 +78,7 @@ async function sendFileToApi(uri?: vscode.Uri, uris?: vscode.Uri[]): Promise<voi
 	const endpoint = buildAnalyzeEndpoint(apiBaseUrl);
 	if (!endpoint) {
 		vscode.window.showErrorMessage(
-			'外部APIのURLが正しくありません。設定「vscode-gws-extension.apiBaseUrl」にhttpまたはhttpsのURLを指定してください。'
+			'外部APIのURLが正しくありません。設定「vscode-gws-extension.apiBaseUrl」にhttpまたはhttpsのURLを指定してください。URLにユーザ名とパスワードは含められません。'
 		);
 		return;
 	}
