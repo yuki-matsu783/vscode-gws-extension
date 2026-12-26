@@ -11,12 +11,12 @@ export function App() {
 
 	const handleSendClick = () => {
 		getVsCodeApi().postMessage({ type: MESSAGE_TYPE_SEND_FILE_TO_API });
-		setStatus('送信リクエストを送りました（結果は通知でご確認ください）');
+		setStatus('送信しました。結果は通知を確認してください。');
 	};
 
 	return (
 		<div className="app">
-			<p>現在アクティブなファイルを、右クリックメニューと同じ外部Python APIへ送信します。</p>
+			<p>現在開いているファイルを、右クリックメニューから送る場合と同じ外部Python APIへ送信します。</p>
 			<button onClick={handleSendClick}>現在のファイルを外部APIへ送信</button>
 			{status && <p className="status">{status}</p>}
 		</div>

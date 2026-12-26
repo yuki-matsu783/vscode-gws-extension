@@ -37,8 +37,8 @@ Webviewを表示する。単なる静的表示に留めず、issue #4で実装�
 ### Webview UI
 
 - [src/webview/App.tsx](../../src/webview/App.tsx): 「現在のファイルを外部APIへ送信」ボタン1つと、
-  直近の送信操作を示す1行のステータス表示（ボタン押下直後に「送信リクエストを送りました
-  （結果は通知でご確認ください）」を表示するのみ。送信結果の詳細は表示しない）。
+  直近の送信操作を示す1行のステータス表示（ボタン押下直後に「送信しました。
+  結果は通知を確認してください。」を表示するのみ。送信結果の詳細は表示しない）。
 - [src/webview/index.tsx](../../src/webview/index.tsx): `react-dom/client`の`createRoot`で
   `App`をマウントするエントリポイント。
 - [src/webview/vscodeApi.ts](../../src/webview/vscodeApi.ts): `acquireVsCodeApi()`

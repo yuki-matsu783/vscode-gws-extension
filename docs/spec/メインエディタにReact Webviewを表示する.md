@@ -16,7 +16,7 @@ issue #7対応。issue #6（サイドバーReact Webviewサンプル）の「Web
 `vscode.window.createWebviewPanel`（コマンドから開くメインエディタ領域のタブ）方式で示すサンプル。
 
 issue #7の本文も、issue #6と同様に目的・現状・期待する動作・受け入れ条件が未記入の状態で着手した。
-着手前にユーザーへ確認し、issue #6を踏襲した最小サンプルとして実装する方針で合意を得ている。
+着手前にユーザへ確認し、issue #6を踏襲した最小サンプルとして実装する方針で合意を得ている。
 
 技術構成の決定経緯は
 [docs/ddr/0005-メインエディタReact-Webviewサンプルの技術構成を決める.md](../ddr/0005-メインエディタReact-Webviewサンプルの技術構成を決める.md)
@@ -27,7 +27,7 @@ issue #7の本文も、issue #6と同様に目的・現状・期待する動作�
 ### コマンド・Panel定義
 
 - コマンド: `contributes.commands`に`vscode-gws-extension.openEditorPanel`
-  （タイトル「GWS: メインエディタにReact Webviewを開く（サンプル）」）を追加。
+  （タイトル「GWS: エディタ領域にReact Webviewを開く（サンプル）」）を追加。
   `contributes.views`/`viewsContainers`への登録は不要（`WebviewPanel`はランタイムAPIから
   動的に開くため、静的な宣言を必要としない）。
 - 実装: [src/webview/EditorPanelProvider.ts](../../src/webview/EditorPanelProvider.ts)。
@@ -48,7 +48,7 @@ issue #7の本文も、issue #6と同様に目的・現状・期待する動作�
 
 - [src/webview/EditorApp.tsx](../../src/webview/EditorApp.tsx): issue #6の
   [App.tsx](../../src/webview/App.tsx)と同じ「ボタン1つ＋ステータス1行」構成。説明文のみ
-  メインエディタ向けに変更（「これはメインエディタ領域に表示するReact Webviewサンプルです。」）。
+  エディタ領域向けに変更（「エディタ領域に表示するReact Webviewのサンプルです。」）。
 - [src/webview/editorPanelIndex.tsx](../../src/webview/editorPanelIndex.tsx):
   `react-dom/client`の`createRoot`で`EditorApp`をマウントするエントリポイント
   （[index.tsx](../../src/webview/index.tsx)と同構造）。

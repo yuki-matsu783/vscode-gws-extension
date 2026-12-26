@@ -12,8 +12,8 @@ keywords: [正史仕様, 意思決定ログ, ddr, spec, vscode拡張]
 （唯一の実装フロー定義）、ドキュメントの置き場所・ライフサイクルは
 [.claude/rules/docs-workflow.md](../.claude/rules/docs-workflow.md) の「ドキュメント運用」表を参照。
 
-- `spec/` ── 機能ごとの正史仕様（最新の仕様を上書き更新）
-- `ddr/` ── 過去の設計決断のログ（DDR: Design Decision Record。追記のみ・変更不可）
+- `spec/` ── 機能ごとの仕様書（最新の仕様に合わせて更新する）
+- `ddr/` ── 過去の設計判断の記録（DDR: Design Decision Record。追記のみ・変更不可）
 
 なお、開発ツール（`dev-tools/`）自体に関する仕様・意思決定は `dev-tools/docs/spec/`・`dev-tools/docs/ddr/`
 に分けて管理する（`.mrworkflow.json` の `specDirs`/`ddrDirs` 参照）。本ディレクトリ配下は拡張本体

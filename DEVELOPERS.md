@@ -28,8 +28,8 @@ keywords: [vscode拡張, typescript, ディレクトリ構成, 最新仕様, iss
 3. 起動したウィンドウで、次のサンプルの動作を確認する。
    - コマンドパレットから `Hello World` を実行すると、メッセージが表示される。
    - Activity Barの「GWS」を選ぶと、サイドバーにReact Webviewが表示される。
-   - コマンドパレットから「GWS: メインエディタにReact Webviewを開く（サンプル）」を実行すると、
-     メインエディタ領域にReact Webviewが表示される。
+   - コマンドパレットから「GWS: エディタ領域にReact Webviewを開く（サンプル）」を実行すると、
+     エディタ領域にReact Webviewが表示される。
    - ワークスペース内のファイルを右クリックし、「GWS: 選択ファイルを外部APIに送信（サンプル）」を
      実行すると、ファイルの相対パスが外部APIへ送信される。送信先のPython APIは別途起動しておく。
 

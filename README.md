@@ -1,10 +1,10 @@
 # vscode-gws-extension
 
-VS Code拡張 + Python API + PlaywrightでNotebookLM連携する構成まとめ
+VS Code拡張、Python API、Playwrightを組み合わせてNotebookLMと連携する構成のまとめ。ただし、このリポジトリにあるのはVS Code拡張のサンプル実装だけであり、NotebookLM連携は未実装である。
 
-VS Codeをフロントエンド、ローカルのPython APIをバックエンドとし、ユーザーのChromeをPlaywrightで操作してNotebookLMと連携する構成を採用します。
+VS Codeをフロントエンド、ローカルのPython APIをバックエンドとし、ユーザのChromeをPlaywrightで操作してNotebookLMと連携する構成を採用します。
 
-1. 全体構成
+## 1. 全体構成
 
 ┌──────────────────────────────────────────────┐
 │                    VS Code                   │
@@ -41,7 +41,7 @@ VS Codeをフロントエンド、ローカルのPython APIをバックエンド
                      │ CDP
                      ↓
           ┌─────────────────────┐
-          │ ユーザーのChrome      │
+          │ ユーザのChrome        │
           │ 専用プロファイル       │
           └──────────┬──────────┘
                      ↓
@@ -50,7 +50,7 @@ VS Codeをフロントエンド、ローカルのPython APIをバックエンド
 
 ---
 
-2. VS Code側はReact Webview
+## 2. VS Code側はReact Webview
 
 VS CodeのパネルにはReactでUIを作ります。
 
@@ -84,7 +84,7 @@ Electronを別途起動する必要がない
 
 UI部分をReactで開発できる
 
-VS Codeユーザー向けなら配布しやすい
+VS Codeのユーザ向けなら配布しやすい
 
 
 UIだけならElectronよりWebviewを使う方が今回の用途には適しています。
@@ -92,7 +92,7 @@ UIだけならElectronよりWebviewを使う方が今回の用途には適して
 
 ---
 
-3. 重い処理はPython APIに分離
+## 3. 重い処理はPython APIに分離
 
 WebviewやExtensionに処理を詰め込まず、
 
@@ -104,7 +104,7 @@ Python API
 
 とします。
 
-Python側は例えばFastAPI。
+Python側には、例えばFastAPIを使います。
 
 localhost:xxxxx
 ├── /health
@@ -133,12 +133,12 @@ FastAPI
  ↓
 localhost
 
-ユーザーにPythonをインストールしてもらう必要をなくせます。
+ユーザがPythonをインストールする必要がなくなります。
 
 
 ---
 
-4. VS Code起動時にPython APIを起動
+## 4. VS Code起動時にPython APIを起動
 
 Extensionのactivate時にPython APIを起動します。
 
@@ -156,7 +156,7 @@ API Ready
 
 ExtensionからNode.jsのchild_processでEXEを起動できます。
 
-また、ポートは固定値より空いているポートを使用する設計の方が安全です。
+また、ポートは固定せず、空いているポートを使う方が安全です。
 
 API起動後に、
 
@@ -167,7 +167,7 @@ API_READY:12345
 
 ---
 
-5. VS CodeとPython APIの通信
+## 5. VS CodeとPython APIの通信
 
 基本は、
 
@@ -210,7 +210,7 @@ ExtensionがVS Code APIを実行して、
 
 ---
 
-6. Python APIからVS Codeを直接操作するわけではない
+## 6. Python APIからVS Codeを直接操作するわけではない
 
 重要なのはここです。
 
@@ -226,7 +226,7 @@ ExtensionがVS Code APIを実行して、
 
 です。
 
-Extensionが「VS Codeの手足」になります。
+Extensionが、VS Code APIを呼び出す側になります。
 
 例えば、
 
@@ -250,7 +250,7 @@ VS Codeコマンド実行
 
 ---
 
-7. VS Codeを閉じたらどうなるか
+## 7. VS Codeを閉じたらどうなるか
 
 基本的には、
 
@@ -262,7 +262,7 @@ WebSocket切断
 
 となります。
 
-今回の構成では、Extensionが起動したPython APIも終了させる設計が自然です。
+この構成では、Extensionが起動したPython APIも、VS Codeの終了時に終了させます。
 
 VS Code起動
  ↓
@@ -283,7 +283,7 @@ Python API終了
 
 ---
 
-8. WSL対応
+## 8. WSL対応
 
 Remote - WSLを使う場合は、
 
@@ -297,7 +297,7 @@ Windows
 
 となります。
 
-そのため、ExtensionがWSL側で動くならPython APIもWSL側で動かすのが自然です。
+そのため、ExtensionがWSL側で動く場合は、Python APIもWSL側で動かします。
 
 例えば、
 
@@ -324,9 +324,7 @@ React側はOSを意識しなくて済むようにできます。
 
 ---
 
-9. LSPを使って関連ファイルを探す
-
-今回かなり重要なのがここです。
+## 9. LSPを使って関連ファイルを探す
 
 例えば現在、
 
@@ -360,7 +358,7 @@ types.ts
 
 ---
 
-10. LSPに特別な設定は基本不要
+## 10. LSPに特別な設定は基本不要
 
 TypeScript/JavaScriptなら、VS Codeに言語機能が標準搭載されています。
 
@@ -386,7 +384,7 @@ type definition
 
 つまり、
 
-ユーザー
+ユーザ
  ↓
 VS Code
  ↓
@@ -408,12 +406,12 @@ TypeScript/JavaScript
 Python/C++/Go等
 → 対応する拡張が必要
 
-と考えるとよいです。
+と考えてください。
 
 
 ---
 
-11. LSPだけでなくAST/import解析も使う
+## 11. LSPだけでなくAST/import解析も使う
 
 「関連ファイル」を見つけるなら、LSPだけに依存する必要はありません。
 
@@ -451,7 +449,7 @@ LSPが利用できない場合のフォールバックにもなります。
 
 ---
 
-12. 「保存前のコード」もNotebookLMへ送れる
+## 12. 「保存前のコード」もNotebookLMへ送れる
 
 Extensionなら、ファイルそのものを読み込むだけではなく、
 
@@ -467,14 +465,14 @@ VS Code Extension
         ↓
 NotebookLM
 
-も可能です。
+保存していない編集中の内容も、NotebookLMへ送れます。
 
 これはVS Code拡張にする大きなメリットです。
 
 
 ---
 
-13. NotebookLMへの連携
+## 13. NotebookLMへの連携
 
 今回想定しているUXは、
 
@@ -515,15 +513,15 @@ PlaywrightでNotebookLMを操作。
 
 ---
 
-14. NotebookLM操作はPlaywright
+## 14. NotebookLM操作はPlaywright
 
-ここではChromiumをアプリに同梱せず、ユーザーのChromeを利用する案が有力です。
+Chromiumは同梱せず、ユーザのChromeを使います。
 
 Python
  ↓
 Playwright
  ↓
-ユーザーのChrome
+ユーザのChrome
  ↓
 CDP
  ↓
@@ -538,7 +536,7 @@ connect_over_cdp()
 
 ---
 
-15. Googleログイン
+## 15. Googleログイン
 
 GoogleのID・パスワードをアプリに入力させるのではなく、
 
@@ -546,20 +544,20 @@ GoogleのID・パスワードをアプリに入力させるのではなく、
       ↓
 Googleログイン画面
       ↓
-ユーザー自身がログイン
+ユーザ自身がログイン
       ↓
-ログイン状態をChrome Profileに保持
+ログイン状態をChromeプロファイルに保持
       ↓
 Playwrightが同じChromeに接続
 
 という方式が適切です。
 
-専用Chrome Profileの利用を推奨
+専用のChromeプロファイルを使うことを推奨します。
 
 普段使っているChromeではなく、
 
 Chrome
-└── MyApp専用Profile
+└── MyApp専用プロファイル
      ├── Googleログイン
      └── NotebookLMログイン
 
@@ -581,7 +579,7 @@ Drive
 
 ---
 
-16. Chromiumを配布しなくてよい
+## 16. Chromiumを配布しなくてよい
 
 この方式なら、
 
@@ -591,20 +589,16 @@ VS Code Extension
 Python API
 Playwright
 
-で済み、
+だけで済み、Playwright用のChromiumを同梱する必要はありません。
 
-❌ Playwright Chromiumを同梱
-
-する必要がありません。
-
-ユーザーPCにあるChromeを利用します。
+ユーザPCにあるChromeを利用します。
 
 そのため、アプリサイズを抑えられます。
 
 
 ---
 
-17. WebviewをCDPで直接操作する案
+## 17. WebviewをCDPで直接操作する案
 
 一方、
 
@@ -637,9 +631,9 @@ Playwright
 
 ---
 
-18. 最終的なUX
+## 18. 最終的なUX
 
-最終的には、例えばこうできます。
+最終的な画面は、例えば次のようになります。
 
 VS Code
 
@@ -655,7 +649,7 @@ VS Code
 │                               [送る]    │
 └─────────────────────────────────────────┘
 
-ユーザーが、
+ユーザが、
 
 「NotebookLMに送る」
 
@@ -675,7 +669,7 @@ Python API
     ↓
 Playwright
     ↓
-ユーザーのChrome
+ユーザのChrome
     ↓
 NotebookLM
     ↓
@@ -708,14 +702,14 @@ NotebookLMの回答をパネルに表示
 コード修正を適用
 
 
-などに発展できます。
+などへ拡張できます。
 
 
 ---
 
-19. 推奨構成
+## 19. 推奨構成
 
-全体の構成として、以下の形が最もバランスが良い設計です。
+全体の構成は、次の形を採用します。
 
 ┌────────────────────────────────────────────┐
 │                    VS Code                 │
@@ -746,7 +740,7 @@ NotebookLMの回答をパネルに表示
                      ↓
              ┌────────────────┐
              │ User's Chrome  │
-             │ 専用Profile      │
+             │ 専用プロファイル  │
              └───────┬────────┘
                      ↓
                 NotebookLM

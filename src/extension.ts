@@ -47,13 +47,13 @@ export function activate(context: vscode.ExtensionContext) {
 	);
 }
 
-// エディタ/エクスプローラーの右クリックメニューから呼ばれるサンプルコマンド。選択ファイルのパスを
+// エディタ/エクスプローラの右クリックメニューから呼ばれるサンプルコマンド。選択ファイルのパスを
 // ローカルPython API（README想定のFastAPI）へPOST送信する。詳細・未決定事項:
 // docs/spec/右クリックで外部APIへリクエストを送信する.md
 async function sendFileToApi(uri?: vscode.Uri, uris?: vscode.Uri[]): Promise<void> {
 	if (uris && uris.length > 1) {
 		vscode.window.showInformationMessage(
-			'複数選択時は先頭のファイルのみ送信します（サンプル実装の制約）。'
+			'複数選択した場合は、先頭のファイルだけを送信します（サンプル実装の制約です）。'
 		);
 	}
 
